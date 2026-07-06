@@ -2,7 +2,6 @@
 
 const { contextBridge, ipcRenderer } = require('electron');
 
-// nodeIntegration 关闭，渲染进程仅通过这里暴露的白名单接口与主进程通信。
 contextBridge.exposeInMainWorld('flashbox', {
   getFlashStatus: () => ipcRenderer.invoke('flash:status'),
   listGames: () => ipcRenderer.invoke('games:list'),

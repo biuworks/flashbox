@@ -160,6 +160,11 @@ button {
   transition: background 0.15s ease;
 }
 
+button:disabled {
+  cursor: default;
+  opacity: 0.72;
+}
+
 button.primary {
   background: var(--primary);
   color: #1a1a1a;

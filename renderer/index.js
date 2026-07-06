@@ -24,7 +24,22 @@ function buildDisplayCard(game, onEdit) {
   const openBtn = document.createElement('button');
   openBtn.textContent = '启动';
   openBtn.className = 'primary';
-  openBtn.addEventListener('click', () => window.flashbox.openGame(game.id));
+  openBtn.addEventListener('click', async () => {
+    const startedAt = Date.now();
+    openBtn.disabled = true;
+    openBtn.textContent = '启动中';
+
+    try {
+      await window.flashbox.openGame(game.id);
+      const elapsed = Date.now() - startedAt;
+      await new Promise((resolve) => setTimeout(resolve, Math.max(0, 600 - elapsed)));
+    } catch (err) {
+      alert(err.message || '启动失败');
+    } finally {
+      openBtn.disabled = false;
+      openBtn.textContent = '启动';
+    }
+  });
 
   const editBtn = document.createElement('button');
   editBtn.textContent = '编辑';
