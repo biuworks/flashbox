@@ -1,0 +1,49 @@
+{
+  "name": "flashbox",
+  "version": "1.0.0",
+  "description": "FlashBox - 运行需要 Flash 插件的老页游的桌面壳（基于 Electron 11.5.0 + PPAPI Flash）",
+  "main": "main.js",
+  "author": "",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "11.5.0",
+    "electron-builder": "23.6.0"
+  },
+  "build": {
+    "appId": "com.flashbox.app",
+    "productName": "FlashBox",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "lib/**/*",
+      "renderer/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "plugins",
+        "to": "plugins",
+        "filter": ["**/*", "!README.md"]
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "FlashBox-${version}-portable.exe"
+    }
+  }
+}

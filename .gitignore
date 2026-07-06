@@ -1,0 +1,7 @@
+node_modules/
+dist/
+npm-debug.log*
+
+# Flash dll 有版权，不入库
+plugins/*.dll
+plugins/*.DLL

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta
+  http-equiv="Content-Security-Policy"
+  content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self';"
+/>
+<title>FlashBox 启动器</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">FB</span>
+      <div>
+        <h1>FlashBox</h1>
+        <p class="subtitle">老页游 Flash 启动器</p>
+      </div>
+    </div>
+  </header>
+
+  <div id="flash-banner" class="banner hidden"></div>
+
+  <main>
+    <section class="panel add-game">
+      <h2>添加游戏</h2>
+      <form id="add-form">
+        <input id="game-name" type="text" placeholder="游戏名称，例如：攻城掠地" required />
+        <input id="game-url" type="text" placeholder="网址，例如：https://www.aoshitang.com/" required />
+        <input
+          id="game-hide-selectors"
+          type="text"
+          placeholder="可选：要隐藏的元素 CSS 选择器，逗号分隔（按 F12 用开发者工具查看元素获取）"
+        />
+        <button type="submit" class="primary">添加</button>
+      </form>
+    </section>
+
+    <section class="panel game-list">
+      <h2>我的游戏</h2>
+      <div id="cards" class="cards"></div>
+    </section>
+  </main>
+
+  <script src="index.js"></script>
+</body>
+</html>
