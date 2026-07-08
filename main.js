@@ -16,6 +16,20 @@ app.commandLine.appendSwitch('allow-running-insecure-content');
 let mainWindow = null;
 const gameWindows = new Map();
 
+function notifyGameStatusChanged(id, running) {
+  BrowserWindow.getAllWindows().forEach((win) => {
+    if (!win.isDestroyed()) {
+      win.webContents.send('games:status-changed', { id, running });
+    }
+  });
+}
+
+function listRunningGameIds() {
+  return Array.from(gameWindows.entries())
+    .filter(([, win]) => win && !win.isDestroyed())
+    .map(([id]) => id);
+}
+
 function getCachedWindowSize(game) {
   const width = Number(game && game.windowSize && game.windowSize.width);
   const height = Number(game && game.windowSize && game.windowSize.height);
@@ -319,10 +333,12 @@ function openGameWindow(game) {
 
   gameWindow.on('closed', () => {
     gameWindows.delete(game.id);
+    notifyGameStatusChanged(game.id, false);
     resolveOpened(false);
   });
 
   gameWindows.set(game.id, gameWindow);
+  notifyGameStatusChanged(game.id, true);
   return opened;
 }
 
@@ -330,6 +346,8 @@ function registerIpcHandlers() {
   ipcMain.handle('flash:status', () => checkFlashPlugin());
 
   ipcMain.handle('games:list', () => gameStore.listGames());
+
+  ipcMain.handle('games:running', () => listRunningGameIds());
 
   ipcMain.handle('games:add', (_event, payload) => gameStore.addGame(payload));
 

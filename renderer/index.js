@@ -7,9 +7,15 @@ const urlInput = document.getElementById('game-url');
 const hideSelectorsInput = document.getElementById('game-hide-selectors');
 const bannerEl = document.getElementById('flash-banner');
 
+let currentGames = [];
+const runningGameIds = new Set();
+
 function buildDisplayCard(game, onEdit) {
   const card = document.createElement('div');
   card.className = 'card';
+  if (runningGameIds.has(game.id)) {
+    card.classList.add('running');
+  }
 
   const title = document.createElement('h3');
   title.textContent = game.name;
@@ -22,8 +28,10 @@ function buildDisplayCard(game, onEdit) {
   actions.className = 'actions';
 
   const openBtn = document.createElement('button');
-  openBtn.textContent = '启动';
+  const isRunning = runningGameIds.has(game.id);
+  openBtn.textContent = isRunning ? '运行中' : '启动';
   openBtn.className = 'primary';
+  openBtn.disabled = isRunning;
   openBtn.addEventListener('click', async () => {
     const startedAt = Date.now();
     openBtn.disabled = true;
@@ -35,9 +43,10 @@ function buildDisplayCard(game, onEdit) {
       await new Promise((resolve) => setTimeout(resolve, Math.max(0, 600 - elapsed)));
     } catch (err) {
       alert(err.message || '启动失败');
-    } finally {
       openBtn.disabled = false;
       openBtn.textContent = '启动';
+    } finally {
+      renderGames(currentGames);
     }
   });
 
@@ -125,6 +134,7 @@ function buildEditCard(game, onCancel) {
 }
 
 function renderGames(games) {
+  currentGames = games;
   cardsEl.innerHTML = '';
 
   if (!games.length) {
@@ -150,7 +160,12 @@ function renderGames(games) {
 }
 
 async function loadGames() {
-  const games = await window.flashbox.listGames();
+  const [games, runningIds] = await Promise.all([
+    window.flashbox.listGames(),
+    window.flashbox.listRunningGames(),
+  ]);
+  runningGameIds.clear();
+  runningIds.forEach((id) => runningGameIds.add(id));
   renderGames(games);
 }
 
@@ -186,3 +201,12 @@ formEl.addEventListener('submit', async (event) => {
 
 loadFlashStatus();
 loadGames();
+
+window.flashbox.onGameStatusChanged(({ id, running }) => {
+  if (running) {
+    runningGameIds.add(id);
+  } else {
+    runningGameIds.delete(id);
+  }
+  renderGames(currentGames);
+});

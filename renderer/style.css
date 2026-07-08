@@ -6,6 +6,7 @@
   --muted: #94a3b8;
   --primary: #f97316;
   --primary-hover: #fb923c;
+  --running: #14b8a6;
   --danger: #ef4444;
   --danger-hover: #f87171;
   --border: #334155;
@@ -199,6 +200,17 @@ button.danger:hover {
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+
+.card.running {
+  border-color: rgba(20, 184, 166, 0.7);
+}
+
+.card.running button.primary:disabled {
+  background: rgba(20, 184, 166, 0.18);
+  border: 1px solid rgba(20, 184, 166, 0.55);
+  color: #99f6e4;
+  opacity: 1;
 }
 
 .card h3 {
